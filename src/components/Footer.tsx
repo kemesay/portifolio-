@@ -6,10 +6,10 @@ export default function Footer() {
           <div className="w-7 h-7 rounded-lg border flex items-center justify-center" style={{ borderColor: 'color-mix(in srgb, var(--accent) 30%, transparent)', background: 'color-mix(in srgb, var(--accent) 6%, transparent)' }}>
             <span className="font-display text-xs font-bold text-accent-et">MK</span>
           </div>
-          <span className="font-mono text-xs text-theme-muted">Mesay Kebbede · AI Engineer · ET Office · US Remote</span>
+          <span className="font-mono text-xs text-theme-muted">Mesay Kebbede · AI/ML Engineer & Researcher · Backend · Web & Mobile</span>
         </div>
         <div className="font-mono text-xs text-theme-muted">
-          © {new Date().getFullYear()} · React + TypeScript + GSAP + Tailwind
+          © {new Date().getFullYear()} · Press <span className="kbd mx-1">⌘K</span> to navigate
         </div>
         <div className="flex items-center gap-4">
           {[

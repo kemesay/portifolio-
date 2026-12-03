@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import ThemeToggle from './ThemeToggle';
+import { OPEN_PALETTE_EVENT } from './CommandPalette';
 
 const links = [
   { id: 'about', label: 'About', highlight: false },
+  { id: 'agents', label: 'Agent Lab', highlight: true },
   { id: 'skills', label: 'Skills', highlight: false },
-  { id: 'work', label: 'Experience', highlight: true },
+  { id: 'work', label: 'Experience', highlight: false },
   { id: 'projects', label: 'Live Projects', highlight: true },
+  { id: 'research', label: 'Research', highlight: false },
   { id: 'contact', label: 'Contact', highlight: false },
 ];
 
@@ -54,12 +57,12 @@ export default function Navbar() {
         </div>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden xl:flex items-center gap-1">
           {links.map(l => (
             <button
               key={l.id}
               onClick={() => go(l.id)}
-              className={`relative px-4 py-2 font-display text-sm font-medium tracking-wide transition-colors duration-300 rounded-lg
+              className={`relative px-4 py-2 whitespace-nowrap font-display text-sm font-medium tracking-wide transition-colors duration-300 rounded-lg
                 ${l.highlight ? 'nav-highlight font-bold' : ''}
                 ${active === l.label && !l.highlight ? 'text-accent-et' : !l.highlight ? 'text-theme-secondary hover:text-theme-primary' : ''}`}
             >
@@ -72,7 +75,16 @@ export default function Navbar() {
         </div>
 
         {/* CTA + theme */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
+            className="theme-toggle flex items-center gap-1.5 px-2.5 py-2 rounded-lg border transition-all duration-300"
+            aria-label="Open command palette"
+            title="Command palette (⌘K)"
+          >
+            <span className="font-mono text-xs">⌘K</span>
+          </button>
           <ThemeToggle />
           <button
             onClick={() => go('projects')}
@@ -83,19 +95,19 @@ export default function Navbar() {
         </div>
 
         {/* Mobile toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        <div className="xl:hidden flex items-center gap-2">
           <ThemeToggle />
           <button className="p-2 flex flex-col gap-1.5" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-            <span className={`block w-5 h-px bg-theme-primary transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-            <span className={`block w-5 h-px bg-theme-primary transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-            <span className={`block w-5 h-px bg-theme-primary transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+            <span className={`block w-5 h-px bg-[color:var(--text-primary)] transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+            <span className={`block w-5 h-px bg-[color:var(--text-primary)] transition-all ${menuOpen ? 'opacity-0' : ''}`} />
+            <span className={`block w-5 h-px bg-[color:var(--text-primary)] transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
           </button>
         </div>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden backdrop-blur-2xl border-b border-theme px-6 py-6 flex flex-col gap-2" style={{ background: 'var(--nav-bg)' }}>
+        <div className="xl:hidden backdrop-blur-2xl border-b border-theme px-6 py-6 flex flex-col gap-2" style={{ background: 'var(--nav-bg)' }}>
           {links.map(l => (
             <button
               key={l.id}

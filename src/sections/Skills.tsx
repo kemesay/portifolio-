@@ -7,26 +7,30 @@ interface Skill { n: string; lvl: number; }
 interface Group { cat: string; color: string; icon: string; skills: Skill[]; }
 
 const groups: Group[] = [
-  { cat:'AI & Machine Learning', color:'#00FFB2', icon:'🤖', skills:[
-    {n:'LLM Applications & RAG',lvl:90},{n:'AI Agents & Multi-Agent',lvl:88},{n:'Machine Learning',lvl:86},
-    {n:'Prompt Engineering',lvl:95},{n:'Computer Vision',lvl:80},{n:'MLOps',lvl:78},
+  { cat:'Agentic AI & LLM Systems', color:'#00FFB2', icon:'🤖', skills:[
+    {n:'Multi-Agent Orchestration (LangGraph / CrewAI)',lvl:93},{n:'Tool / Function Calling & Integrations',lvl:92},
+    {n:'RAG: Hybrid Retrieval & Reranking',lvl:90},{n:'Agent State, Memory & Human-in-the-Loop',lvl:88},
+    {n:'LLM Evals, Guardrails & Observability',lvl:86},{n:'OpenAI / Claude / Local LLMs (Ollama)',lvl:92},
   ]},
-  { cat:'AI Frameworks & Tooling', color:'#00D4FF', icon:'⚙️', skills:[
-    {n:'LangGraph',lvl:90},{n:'CrewAI',lvl:88},{n:'FastAPI',lvl:92},
-    {n:'OpenAI / Claude APIs',lvl:95},{n:'Ollama / Local LLMs',lvl:84},{n:'Vector Databases',lvl:86},
+  { cat:'AI/ML & Research', color:'#00D4FF', icon:'🧠', skills:[
+    {n:'Machine Learning & Feature Engineering',lvl:90},{n:'Deep Learning (TensorFlow / PyTorch)',lvl:84},
+    {n:'Computer Vision',lvl:82},{n:'Experiment Design & Evaluation',lvl:86},{n:'MLOps & Model Serving',lvl:80},
   ]},
   { cat:'Backend & Data Engineering', color:'#FFB800', icon:'🛠️', skills:[
-    {n:'Python',lvl:95},{n:'Node.js',lvl:88},{n:'Spring Boot',lvl:82},
-    {n:'PostgreSQL / SQL',lvl:90},{n:'ETL Pipelines',lvl:86},{n:'Business Intelligence',lvl:88},
+    {n:'Python / FastAPI',lvl:95},{n:'Node.js',lvl:88},{n:'Spring Boot / Java',lvl:84},
+    {n:'PostgreSQL / SQL',lvl:90},{n:'Microservices & REST APIs',lvl:90},{n:'ETL & Business Intelligence',lvl:88},
   ]},
-  { cat:'Mobile & Frontend', color:'#A78BFA', icon:'📱', skills:[
-    {n:'Flutter / Dart',lvl:88},{n:'React',lvl:80},{n:'Android & iOS Dev',lvl:82},{n:'REST APIs',lvl:90},
+  { cat:'Web, Mobile & Release', color:'#A78BFA', icon:'📱', skills:[
+    {n:'Flutter / Dart (iOS + Android)',lvl:90},{n:'React / TypeScript',lvl:84},{n:'App Store & Google Play Releases',lvl:88},
+    {n:'Docker & CI/CD',lvl:84},{n:'Payments Integration (Square)',lvl:82},
   ]},
 ];
 
-const tools = ['LangGraph','CrewAI','Ollama','OpenAI API','Claude','FastAPI','PostgreSQL',
-  'Flutter','React','Spring Boot','Node.js','Docker','Git','Linux','TensorFlow','PyTorch',
-  'Kafka','Spark','Hadoop','CI/CD','Cursor','Claude Code'];
+const tools = ['Python','PyTorch','TensorFlow','scikit-learn','LangGraph','CrewAI','Ollama','OpenAI API','Claude',
+  'FastAPI','Spring Boot','Node.js','PostgreSQL','Kafka','Spark','Hadoop','React','TypeScript','Flutter','Dart',
+  'Docker','CI/CD','Git','Linux','App Store Connect','Google Play Console','Cursor','Claude Code'];
+
+const tier = (lvl: number) => (lvl >= 90 ? 'Expert' : lvl >= 84 ? 'Advanced' : 'Proficient');
 
 export default function Skills() {
   const ref = useRef<HTMLElement>(null);
@@ -48,13 +52,13 @@ export default function Skills() {
     <section ref={ref} id="skills" className="py-32 px-6 relative bg-section">
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#00FFB2]/18 to-transparent"/>
       <div className="max-w-7xl mx-auto">
-        <div className="section-label"><span>02 — Skills</span><div/></div>
+        <div className="section-label"><span>04 — Skills</span><div/></div>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-12">
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-theme-primary leading-tight">
             Technical <span className="text-gradient">Expertise</span>
           </h2>
-          <p className="prose-body max-w-md">5+ years shipping production AI, ML, and full-stack systems — from enterprise fintech in Ethiopia to remote platform engineering for US clients.</p>
+          <p className="prose-body max-w-md">Research depth in AI/ML, backend engineering underneath it, and full-stack web and mobile on top, shipped on all three platforms.</p>
         </div>
 
         <div className="sk-grid grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
@@ -72,7 +76,7 @@ export default function Skills() {
                   <div key={s.n}>
                     <div className="flex justify-between mb-1.5">
                       <span className="font-body text-sm text-theme-secondary">{s.n}</span>
-                      <span className="font-mono text-xs" style={{color:g.color}}>{s.lvl}%</span>
+                      <span className="font-mono text-xs" style={{color:g.color}}>{tier(s.lvl)}</span>
                     </div>
                     <div className="h-0.5 bg-[#1a1a2e] rounded-full overflow-hidden">
                       <div className="sk-bar h-full rounded-full" data-w={s.lvl}
@@ -88,8 +92,8 @@ export default function Skills() {
         {/* Agentic coding tools */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-16">
           {[
-            {tool:'Cursor',dur:'2 Years',col:'#00FFB2',desc:'AI-assisted development, refactoring, architecture exploration, test generation & rapid prototyping across complex codebases.'},
-            {tool:'Claude Code',dur:'1 Year',col:'#00D4FF',desc:'Code generation, system design reviews, AI workflow development & technical documentation for production systems.'},
+            {tool:'Cursor',dur:'2 Years',col:'#00FFB2',desc:'Agent-assisted development: refactoring, architecture exploration, test generation and rapid prototyping across complex codebases.'},
+            {tool:'Claude Code',dur:'1 Year',col:'#00D4FF',desc:'Agentic coding for production systems: multi-file changes, design reviews, AI workflow development and technical documentation.'},
           ].map(a=>(
             <div key={a.tool} className="card-glass rounded-xl p-5 border card-hover" style={{borderColor:`${a.col}18`}}>
               <div className="flex items-center justify-between mb-3">

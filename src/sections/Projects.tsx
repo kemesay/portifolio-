@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PlatformPill } from '../components/PlatformBadge';
+import type { Platform } from '../data/profile';
 gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
@@ -16,6 +18,7 @@ interface Project {
   status: string;
   link?: string;
   linkLabel?: string;
+  platforms?: Platform[];
 }
 
 const projects: Project[] = [
@@ -33,6 +36,7 @@ const projects: Project[] = [
     tags:['Python','TensorFlow','FastAPI','PostgreSQL','LLMs','Feature Engineering','MLOps'],
     color:'#00FFB2', cat:'Fintech · AI', status:'Production',
     link:'https://t.me/michudigitallending', linkLabel:'Open Live Bot',
+    platforms:['telegram'],
   },
   {
     id:'02',
@@ -48,19 +52,21 @@ const projects: Project[] = [
     tags:['Flutter','iOS','Android','Node.js','Square Payments','Docker','PostgreSQL'],
     color:'#00D4FF', cat:'Transportation · Mobile', status:'Production',
     link:'https://odatransportation.com/', linkLabel:'Visit Live Site',
+    platforms:['web','ios','android'],
   },
   {
     id:'03',
-    title:'Multi-Agent AI Automation',
-    sub:'LangGraph + CrewAI Architecture',
-    desc:'Enterprise intelligent workflow automation using LLMs, AI agents, and orchestration frameworks to automate complex document workflows and decision support at scale.',
+    title:'Multi-Agent Enterprise Automation',
+    sub:'LangGraph + CrewAI · Supervisor/Worker Architecture',
+    desc:'Agent-based automation for document-heavy enterprise workflows: a supervisor agent plans and routes work to retrieval, tool and analysis agents, with guardrails and a human approval step before any high-impact action.',
     highlights:[
       'Multi-agent orchestration with LangGraph & CrewAI',
       'RAG-based enterprise knowledge retrieval',
       'Human-in-the-loop decision control',
     ],
-    tags:['LangGraph','CrewAI','RAG','FastAPI','Vector DB','Ollama'],
+    tags:['LangGraph','CrewAI','RAG','Tool Calling','FastAPI','Vector DB','Ollama'],
     color:'#FFB800', cat:'AI Agents · Automation', status:'Production',
+    link:'#agents', linkLabel:'See the architecture in Agent Lab',
   },
   {
     id:'04',
@@ -88,6 +94,7 @@ const projects: Project[] = [
     tags:['Flutter','Spring Boot','React','PostgreSQL','Microservices'],
     color:'#FF6B6B', cat:'Fintech · Full-Stack', status:'Production',
     link:'https://souqpass.coopbankoromiasc.com/', linkLabel:'Launch Platform',
+    platforms:['web','ios','android'],
   },
 ];
 
@@ -106,6 +113,12 @@ function ProjectCard({ p, className = '' }: { p: Project; className?: string }) 
       <h3 className="font-display text-xl md:text-2xl font-extrabold text-theme-primary mb-1 group-hover:text-accent-et transition-colors">{p.title}</h3>
       <p className="font-mono text-sm text-theme-muted mb-3">{p.sub}</p>
       <p className="font-body text-theme-secondary text-base leading-relaxed mb-5 flex-1">{p.desc}</p>
+      {p.platforms && (
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <span className="font-mono text-xs uppercase tracking-[0.15em] text-theme-muted mr-1">Shipped on</span>
+          {p.platforms.map(pl => <PlatformPill key={pl} p={pl} />)}
+        </div>
+      )}
       <div className="flex flex-wrap gap-2 mb-5">
         {p.tags.slice(0, p.featured ? p.tags.length : 5).map(t=><span key={t} className="skill-pill">{t}</span>)}
       </div>
@@ -128,8 +141,7 @@ function ProjectCard({ p, className = '' }: { p: Project; className?: string }) 
     return (
       <a
         href={p.link}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(p.link.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         className={`clickable-card ${cardClass}`}
         style={{ borderColor: `color-mix(in srgb, ${p.color} 20%, var(--border-subtle))` }}
       >
@@ -163,13 +175,13 @@ export default function Projects() {
     <section ref={ref} id="projects" className="py-32 px-6 relative bg-section">
       <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[color-mix(in_srgb,var(--accent)_25%,transparent)] to-transparent"/>
       <div className="max-w-7xl mx-auto">
-        <div className="section-label"><span>04 — Live Projects</span><div/></div>
+        <div className="section-label"><span>06 — Live Projects</span><div/></div>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-theme-primary">
-            Production work you<br /><span className="text-gradient">can click & explore</span>
+            Shipped, live &<br /><span className="text-gradient">one click away</span>
           </h2>
           <p className="prose-body max-w-md text-theme-secondary">
-            Every card with a launch button opens a live product — tap to verify the work in production.
+            Web platforms, App Store and Google Play apps, AI bots and research. Every card with a launch button opens the live product.
           </p>
         </div>
 
@@ -181,7 +193,7 @@ export default function Projects() {
             </div>
             <div className="hidden lg:flex lg:col-span-2 flex-col gap-3 mt-0">
               <p className="prose-caption">Quick launch</p>
-              {projects.filter(p => p.link).map(p => (
+              {projects.filter(p => p.link?.startsWith('http')).map(p => (
                 <a
                   key={p.id}
                   href={p.link}

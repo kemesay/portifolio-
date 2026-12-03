@@ -104,7 +104,7 @@ export default function Work() {
   return (
     <section ref={ref} id="work" className="py-32 px-6 relative">
       <div className="max-w-7xl mx-auto">
-        <div className="section-label"><span>03 — Experience</span><div/></div>
+        <div className="section-label"><span>05 — Experience</span><div/></div>
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-theme-primary">
             Where I've <span className="text-gradient">Made Impact</span>

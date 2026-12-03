@@ -90,13 +90,13 @@
   .hero-headline {
     font-family: 'Syne', sans-serif;
     font-weight: 800;
-    font-size: clamp(2.25rem, 5.2vw, 4.25rem);
+    font-size: clamp(2.1rem, 4.2vw, 3.3rem);
     line-height: 1.12;
     letter-spacing: -0.03em;
     max-width: 100%;
   }
   .hero-headline-sm {
-    font-size: clamp(1.85rem, 4.2vw, 3.5rem);
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
     color: var(--text-secondary);
     font-weight: 700;
   }
@@ -333,6 +333,70 @@
     color: var(--status-live);
     font-weight: 600;
   }
+
+  /* ── Platform / store badges ── */
+  .store-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px 9px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--chip-bg);
+    color: var(--text-primary);
+    transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+  }
+  .store-badge:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .platform-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border: 1px solid var(--border-strong);
+    background: var(--chip-bg);
+    color: var(--text-secondary);
+  }
+
+  /* ── Keyboard hint ── */
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    border: 1px solid var(--border-strong);
+    background: var(--chip-bg);
+    color: var(--text-muted);
+  }
+}
+
+/* ── Command palette ── */
+@keyframes paletteIn { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.palette-in { animation: paletteIn 0.18s ease-out both; }
+
+/* ── Agent Lab graph ── */
+@keyframes edgeFlow { to { stroke-dashoffset: -24; } }
+.edge-flow { stroke-dasharray: 6 6; animation: edgeFlow 0.8s linear infinite; }
+@keyframes nodePulse { 0%,100% { opacity: 0.9; } 50% { opacity: 0.2; } }
+.node-pulse { animation: nodePulse 1.2s ease-in-out infinite; }
+
+/* ── Lifecycle pipeline progress ── */
+@keyframes lcProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lc-progress { transform-origin: left; animation: lcProgress linear both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .glow-pulse, .lc-progress, .palette-in, .edge-flow, .node-pulse { animation: none !important; }
 }
 
 /* ── Cursor ── */

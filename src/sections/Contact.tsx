@@ -20,23 +20,24 @@ export default function Contact() {
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-64 bg-[#00FFB2]/4 blur-[100px] pointer-events-none rounded-full"/>
 
       <div className="max-w-7xl mx-auto">
-        <div className="section-label"><span>05 — Contact</span><div/></div>
+        <div className="section-label"><span>08 — Contact</span><div/></div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* Left */}
           <div>
             <h2 className="ct-item font-display text-5xl md:text-6xl lg:text-7xl font-extrabold text-theme-primary leading-[0.95] mb-8">
-              Ready to build<br/>
-              production-grade<br/>
-              <span className="text-gradient">AI together?</span>
+              Research it.<br/>
+              Build it.<br/>
+              <span className="text-gradient">Ship it together.</span>
             </h2>
 
             <p className="ct-item prose-body mb-4 max-w-xl">
-              <span className="text-accent-et">Office-based in Addis Ababa</span> with proven{' '}
-              <span className="text-accent-us">remote delivery to US clients</span> — I partner with teams that need AI engineered for production, not prototypes.
+              Have a model to research, a backend to scale, or an app to get onto the{' '}
+              <span className="text-accent-et">App Store and Google Play</span>? I can own it end-to-end or join your team for the hardest part. I'm{' '}
+              <span className="text-accent-us">office-based in Addis Ababa and work remotely with US clients</span>.
             </p>
             <p className="ct-item prose-body mb-10 max-w-xl">
-              Senior AI engineering · architecture consulting · product partnerships. Serious inquiries receive a response within 24 hours.
+              AI/ML engineering · applied research · backend architecture · full-stack web & mobile delivery. I reply to serious inquiries within 24 hours.
             </p>
 
             {/* Availability */}
@@ -79,9 +80,9 @@ export default function Contact() {
             <div className="ct-item card-glass rounded-2xl p-7 border border-white/5">
               <h3 className="font-display text-xl font-bold text-accent-et mb-5">Ideal Engagements</h3>
               <ul className="space-y-3">
-                {['Production AI & multi-agent architecture for enterprise scale','Cross-border delivery — ET office operations, US remote clients',
-                  'Fintech, logistics & platform engineering with live deployments','Technical leadership on high-stakes, revenue-critical AI products',
-                  'Teams that value engineering rigor, clear communication & shipping','Partners who measure success in production outcomes, not demos'].map((item,i)=>(
+                {['Applied AI/ML research that has to reach production','LLM, RAG & multi-agent systems with real evaluation',
+                  'Backend platforms: APIs, microservices, payments, data pipelines','Full-stack products: React web + Flutter apps for iOS & Android',
+                  'Taking an MVP from idea to App Store & Google Play release','Teams that measure success in production outcomes, not demos'].map((item,i)=>(
                   <li key={i} className="flex items-start gap-3 font-body text-base md:text-lg text-theme-secondary leading-relaxed">
                     <span className="w-1.5 h-1.5 rounded-full bg-current flex-shrink-0 mt-2.5 text-accent-et"/>
                     {item}

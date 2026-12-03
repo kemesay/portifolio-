@@ -2,8 +2,18 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import profilePhoto from '../assets/images/mesay.jpg';
 import { liveProjects } from '../data/liveProjects';
+import { StoreBadge } from '../components/PlatformBadge';
+import AgentTicker from '../components/AgentTicker';
 
-const roles = ['AI Engineer', 'Production ML Architect', 'Multi-Agent Systems Lead', 'Fintech AI Engineer', 'ET–US Platform Engineer'];
+const roles = [
+  'AI Agent Engineer',
+  'Multi-Agent Systems Architect',
+  'LLM · RAG · Tool-Calling Engineer',
+  'AI/ML Researcher',
+  'Backend Engineer',
+  'Full-Stack Web & Mobile Developer',
+  'Shipping to App Store & Google Play',
+];
 
 export default function Hero() {
   const headlineRef = useRef<HTMLHeadingElement>(null);
@@ -66,7 +76,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 items-center min-h-[80vh]">
 
           {/* ── LEFT COLUMN ── */}
-          <div className="lg:col-span-7 order-2 lg:order-1 flex flex-col justify-center">
+          <div className="lg:col-span-8 order-2 lg:order-1 flex flex-col justify-center">
 
             {/* Status badge */}
             <div className="inline-flex w-fit items-center gap-2.5 px-4 py-2.5 rounded-full border badge-accent mb-8">
@@ -74,21 +84,21 @@ export default function Hero() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-current opacity-60"></span>
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-current"></span>
               </span>
-              <span className="font-mono text-sm md:text-base tracking-widest uppercase font-medium">Available · Ethiopia Office · USA Remote</span>
+              <span className="font-mono text-sm md:text-base tracking-widest uppercase font-medium">Available · Agentic AI · Backend · Full-Stack</span>
             </div>
 
             {/* Greeting */}
             <p className="prose-caption mb-4">
-              Mesay Kebbede — <span className="text-accent-et">Production AI Engineer</span>
+              Mesay Kebbede — <span className="text-accent-et">AI Engineer · Agentic Systems & Research</span>
             </p>
 
             {/* Big headline — 4 lines, no horizontal clip */}
             <h1 ref={headlineRef} className="mb-6 max-w-full">
               {[
-                { t: 'Engineering', cls: 'hero-headline text-theme-primary' },
-                { t: 'Intelligent', cls: 'hero-headline text-gradient-hero' },
-                { t: 'Systems', cls: 'hero-headline text-theme-primary' },
-                { t: 'at Scale', cls: 'hero-headline hero-headline-sm' },
+                { t: 'Research AI.', cls: 'hero-headline text-theme-primary' },
+                { t: 'Architect Agents.', cls: 'hero-headline text-gradient-hero' },
+                { t: 'Ship Everywhere.', cls: 'hero-headline text-theme-primary' },
+                { t: 'backend · web · iOS · Android', cls: 'hero-headline hero-headline-sm' },
               ].map((w, i) => (
                 <span key={i} className="hero-line">
                   <span className={`word block ${w.cls}`} style={{ transform: 'translateY(115%)', opacity: 0 }}>{w.t}</span>
@@ -107,22 +117,20 @@ export default function Hero() {
             {/* Bio */}
             <div ref={subRef} className="space-y-5 mb-10 max-w-[680px]" style={{ opacity: 0 }}>
               <p className="prose-lead">
-                I build AI that ships — trusted by banks in Ethiopia and enterprises across the United States.
+                I build AI agents that reason, call tools and know when to hand off to a human. Then I ship them.
               </p>
               <p className="prose-body">
-                <span className="text-highlight">5+ years</span> delivering production multi-agent systems, RAG platforms, and enterprise ML —
-                from <span className="text-accent-et">on-site fintech innovation in Addis Ababa</span> to{' '}
-                <span className="text-accent-us">remote platform engineering for US clients</span>.
+                <span className="text-highlight">5+ years</span> in AI/ML, now focused on <span className="text-accent-et">multi-agent systems</span> (LangGraph, CrewAI, RAG, tool calling),
+                plus the <span className="text-highlight">backends and APIs</span> that serve them and the{' '}
+                <span className="text-accent-us">web and mobile apps</span> people use — from banks in Ethiopia to companies in the United States.
               </p>
-              <div className="flex flex-wrap gap-3 pt-1">
-                <span className="value-chip text-accent-et border-[#00FFB2]/20">
-                  <span className="w-2 h-2 rounded-full bg-[#00FFB2]" />
-                  Ethiopia · Office-Based
-                </span>
-                <span className="value-chip text-accent-us border-[#00D4FF]/20">
-                  <span className="w-2 h-2 rounded-full bg-[#00D4FF]" />
-                  USA · Remote Delivery
-                </span>
+              <div className="pt-1">
+                <p className="prose-caption mb-3">Shipped to production on</p>
+                <div className="flex flex-wrap gap-3">
+                  <StoreBadge p="web" />
+                  <StoreBadge p="ios" />
+                  <StoreBadge p="android" />
+                </div>
               </div>
             </div>
 
@@ -131,20 +139,20 @@ export default function Hero() {
               <div className="flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => document.getElementById('agents')?.scrollIntoView({ behavior: 'smooth' })}
                   className="btn-live btn-live-primary px-8 py-4 text-base md:text-lg"
                 >
-                  Explore Live Projects
+                  Run the Agent Lab
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
                 </button>
                 <button
                   type="button"
-                  onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
                   className="btn-live btn-live-secondary px-8 py-4 text-base md:text-lg"
                 >
-                  View My Experience
+                  Explore Live Projects
                 </button>
               </div>
 
@@ -211,7 +219,7 @@ export default function Hero() {
           </div>
 
           {/* ── RIGHT COLUMN ── */}
-          <div className="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center lg:items-end gap-6 w-full">
+          <div className="lg:col-span-4 order-1 lg:order-2 flex flex-col items-center lg:items-end gap-6 w-full">
             <div ref={photoWrap} className="relative w-full max-w-[340px] mx-auto lg:mx-0 lg:ml-auto" style={{ opacity: 0 }}>
               {/* Glow halo */}
               <div className="absolute inset-[-8%] rounded-3xl bg-gradient-to-b from-[#00FFB2]/12 to-[#00D4FF]/6 blur-3xl pointer-events-none glow-pulse" />
@@ -225,7 +233,7 @@ export default function Hero() {
               <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-white/8 bg-[#111118]">
                 <img
                   src={profilePhoto}
-                  alt="Mesay Kebbede — AI Engineer"
+                  alt="Mesay Kebbede — AI agent engineer and tech researcher"
                   className="w-full h-full object-cover object-[center_12%]"
                   style={{ filter: 'brightness(0.96) contrast(1.04)' }}
                   loading="eager"
@@ -250,24 +258,15 @@ export default function Hero() {
               </div>
 
               {/* Floating badge — projects */}
-              <div className="absolute right-2 sm:-right-10 lg:-right-12 bottom-24 sm:bottom-20 rounded-xl px-4 py-3 border border-[#00D4FF]/20 z-10" style={{ background:'rgba(8,8,16,0.9)', backdropFilter:'blur(20px)' }}>
+              <div className="absolute right-2 sm:-right-10 lg:right-2 xl:-right-10 bottom-24 sm:bottom-20 rounded-xl px-4 py-3 border border-[#00D4FF]/20 z-10" style={{ background:'rgba(8,8,16,0.9)', backdropFilter:'blur(20px)' }}>
                 <p className="font-mono text-xs text-[#4A4A6A] mb-0.5 uppercase tracking-wider">Delivered</p>
                 <p className="font-display text-2xl font-extrabold text-[#00D4FF]">20+</p>
               </div>
             </div>
 
-            {/* Floating stats under photo */}
-            <div ref={statsRef} className="grid grid-cols-3 gap-3 w-full max-w-[360px]">
-              {[
-                { v: 'ET', l: 'On-Site · Office', c: '#00FFB2' },
-                { v: 'US', l: 'Remote · Projects', c: '#00D4FF' },
-                { v: 'C1/C2', l: 'English Fluent', c: '#E8E8F2' },
-              ].map(s => (
-                <div key={s.v} className="rounded-xl py-3 px-3 text-center border border-white/6" style={{ background:'rgba(18,18,28,0.7)' }}>
-                  <div className="font-display font-extrabold text-lg" style={{ color: s.c }}>{s.v}</div>
-                  <div className="font-mono text-xs md:text-sm text-[#8888AA] mt-1 leading-tight">{s.l}</div>
-                </div>
-              ))}
+            {/* Live agent trace */}
+            <div ref={statsRef} className="w-full max-w-[360px] mx-auto lg:mx-0 lg:ml-auto">
+              <AgentTicker />
             </div>
           </div>
 
@@ -276,7 +275,7 @@ export default function Hero() {
         {/* Bottom tech bar */}
         <div className="mt-8 pt-6 border-t border-theme flex flex-wrap gap-2 items-center">
           <span className="font-mono text-xs tracking-[0.35em] uppercase text-theme-muted mr-2">Core Stack</span>
-          {['LangGraph','CrewAI','RAG','FastAPI','Python','Flutter','PostgreSQL','OpenAI API'].map(t=>(
+          {['LangGraph','CrewAI','RAG','Tool Calling','OpenAI / Claude','Ollama','Python','PyTorch','FastAPI','Spring Boot','PostgreSQL','React','Flutter'].map(t=>(
             <span key={t} className="skill-pill">{t}</span>
           ))}
         </div>

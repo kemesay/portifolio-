@@ -4,18 +4,18 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
-  { v: '5+', l: 'Years Experience', sub: 'Production AI & Engineering' },
+  { v: '5+', l: 'Years Experience', sub: 'AI/ML · Backend · Full-Stack' },
   { v: '20+', l: 'Projects Delivered', sub: 'Fintech · Logistics · Enterprise' },
-  { v: '2', l: 'Operating Bases', sub: 'Ethiopia Office · USA Remote' },
-  { v: '$2.5K+', l: 'Monthly Rate', sub: 'Net · Remote & Contract' },
+  { v: '3', l: 'Platforms Shipped', sub: 'Web · App Store · Google Play' },
+  { v: 'ET+US', l: 'Operating Bases', sub: 'Addis Office · US Remote' },
 ];
 
 const domains = [
-  { name: 'Fintech & Banking',         years: '5 yrs',  color: '#00FFB2', pct: 95 },
-  { name: 'AI & Automation',           years: '3+ yrs', color: '#00D4FF', pct: 88 },
-  { name: 'Business Intelligence',     years: '5 yrs',  color: '#FFB800', pct: 92 },
-  { name: 'Enterprise Software',       years: '5 yrs',  color: '#A78BFA', pct: 88 },
-  { name: 'Transportation Technology', years: '3+ yrs', color: '#FF6B6B', pct: 80 },
+  { name: 'AI Agents & LLM Systems',   years: '3+ yrs', color: '#00FFB2', pct: 95 },
+  { name: 'Applied AI/ML & Research',  years: '5 yrs',  color: '#00D4FF', pct: 92 },
+  { name: 'Backend & Platform Eng.',   years: '5 yrs',  color: '#FFB800', pct: 92 },
+  { name: 'Mobile (iOS & Android)',    years: '3+ yrs', color: '#A78BFA', pct: 86 },
+  { name: 'Fintech & Banking',         years: '4+ yrs', color: '#FF6B6B', pct: 90 },
 ];
 
 export default function About() {
@@ -56,15 +56,15 @@ export default function About() {
           {/* Left */}
           <div className="ab-left">
             <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-theme-primary leading-[1.05] mb-8">
-              Bridging continents.<br />
-              <span className="text-gradient">Engineering AI that delivers.</span>
+              A researcher's rigor.<br />
+              <span className="text-gradient">An engineer's instinct to ship.</span>
             </h2>
 
             <p className="prose-lead mb-5">
-              I'm Mesay Kebbede — a production AI Engineer trusted by financial institutions in Ethiopia and technology companies in the United States.
+              I'm Mesay Kebbede, an AI engineer specializing in agent-based systems. I'm also a researcher, and I build the backend and the apps around the agents.
             </p>
             <p className="prose-body mb-5">
-              With <span className="text-highlight">5+ years</span> in applied AI, I architect systems that move real metrics: faster lending decisions, automated enterprise workflows, and platform infrastructure built to last.
+              Over <span className="text-highlight">5+ years</span> I've taken work from research question to running product: <span className="text-highlight">multi-agent LLM workflows</span> with tools, retrieval and human approval steps; credit-scoring models that drive lending decisions; Spring Boot and Node.js backends; React dashboards; and Flutter apps released on the <span className="text-highlight">App Store and Google Play</span>.
             </p>
             <p className="prose-body mb-4">
               <span className="text-accent-et">Ethiopia (Office)</span> — on-site at Cooperative Bank of Oromia's DX-Valley Hub, leading AI and software engineering for digital banking.{' '}
@@ -73,7 +73,7 @@ export default function About() {
 
             {/* Domain bars */}
             <div className="mt-10 space-y-4">
-              <p className="prose-caption mb-5">Domain Experience</p>
+              <p className="prose-caption mb-5">Depth of Experience</p>
               {domains.map(d=>(
                 <div key={d.name}>
                   <div className="flex items-center justify-between mb-1.5">
@@ -109,9 +109,9 @@ export default function About() {
             <p className="prose-caption mb-4">Current Engagements</p>
             <div className="space-y-3">
               {[
-                { co:'Cooperative Bank of Oromia', role:'AI & Software Engineer', loc:'Addis Ababa, Ethiopia', mode:'Office-Based · On-Site', color:'#00FFB2' },
-                { co:'ODA Transportation LLC', role:'Backend & Platform Engineer', loc:'United States', mode:'Remote · Project Delivery', color:'#00D4FF' },
-                { co:'Upwork / Freelance', role:'AI & Analytics Consultant', loc:'Global Clients', mode:'Remote · Contract', color:'#A78BFA' },
+                { co:'Cooperative Bank of Oromia', role:'AI/ML & Software Engineer', loc:'Addis Ababa, Ethiopia', mode:'Office-Based · On-Site', color:'#00FFB2' },
+                { co:'ODA Transportation LLC', role:'Backend, Platform & Mobile Engineer', loc:'United States', mode:'Remote · Project Delivery', color:'#00D4FF' },
+                { co:'Upwork / Freelance', role:'AI/ML & Full-Stack Consultant', loc:'Global Clients', mode:'Remote · Contract', color:'#A78BFA' },
               ].map(r=>(
                 <div key={r.co} className="flex items-start gap-3 p-5 rounded-xl border border-theme hover:border-[color-mix(in_srgb,var(--accent)_20%,transparent)] transition-all duration-300 group card-hover">
                   <div className="w-2.5 h-2.5 rounded-full mt-2 flex-shrink-0 animate-pulse" style={{background:r.color}} />
